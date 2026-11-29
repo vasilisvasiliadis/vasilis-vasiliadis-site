@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { cases } from "@/lib/content";
 import { business, bookingUrl } from "@/lib/site";
@@ -7,6 +8,7 @@ import { WaitlistForm } from "./WaitlistForm";
 import type { Service } from "@/lib/services";
 import { PageHero } from "./PageHero";
 import { ButtonLink, Container, Dot, buttonBase } from "./ui";
+import { Lines } from "./Lines";
 
 export function ContactActions({ subject }: { subject: string }) {
   const mail = `mailto:${business.email}?subject=${encodeURIComponent(subject)}`;
@@ -28,7 +30,7 @@ export function ContactActions({ subject }: { subject: string }) {
   );
 }
 
-export function ServicePage({ s }: { s: Service }) {
+export function ServicePage({ s, extra, extraAfter }: { s: Service; extra?: ReactNode; extraAfter?: ReactNode }) {
   const example = s.caseSlug ? cases.find((c) => c.slug === s.caseSlug) : undefined;
   return (
     <>
@@ -49,8 +51,10 @@ export function ServicePage({ s }: { s: Service }) {
           )
         }
       >
-        <p className="mb-5 font-display text-3xl leading-tight font-black text-ink sm:text-4xl">{s.promise}</p>
-        <p>{s.intro}</p>
+        <p className="mb-5 font-display text-3xl leading-tight font-black text-ink sm:text-4xl"><Lines>{s.promise}</Lines></p>
+        <p>
+          <Lines>{s.intro}</Lines>
+        </p>
       </PageHero>
 
       <section className="py-16 lg:py-24">
@@ -113,6 +117,9 @@ export function ServicePage({ s }: { s: Service }) {
           </Container>
         </section>
       )}
+
+      {extra}
+      {extraAfter}
 
       <section className="grid-paper border-t border-rule py-16 lg:py-24" aria-labelledby="steps-title">
         <Container>

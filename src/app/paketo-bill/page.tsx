@@ -7,16 +7,17 @@ import { productDetails } from "@/lib/content";
 import { TierCards } from "@/components/TierCards";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { products, site, tiers } from "@/lib/site";
+import { Lines } from "@/components/Lines";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/paketo-bill" },
-  title: "Πακέτο BILL",
+  title: "Η μέθοδος Bill · βιβλίο και εργαλεία",
   description: "Βιβλίο, Workbook, Excel και AI Prompts της μεθόδου Bill. Ένα σύστημα, τέσσερα εργαλεία.",
   openGraph: {
     type: "website",
     locale: "el_GR",
     siteName: site.name,
-    title: `Πακέτο BILL · ${site.name}`,
+    title: `Η μέθοδος Bill · ${site.name}`,
     description: "Βιβλίο, Workbook, Excel και AI Prompts της μεθόδου Bill. Ένα σύστημα, τέσσερα εργαλεία.",
     images: [{ url: products[0].cover, width: products[0].coverW, height: products[0].coverH, alt: "Η μέθοδος Bill" }],
   },
@@ -25,19 +26,16 @@ export const metadata: Metadata = {
 const availability: Record<string, string> = {
   vivlio: "Σε όλα τα επίπεδα",
   workbook: "Από το 2ο επίπεδο",
-  excel: "Στο πλήρες πακέτο",
-  prompts: "Δώρο στο πλήρες πακέτο",
+  excel: "Στο επίπεδο «Ολόκληρη η μέθοδος»",
+  prompts: "Δώρο στο επίπεδο «Ολόκληρη η μέθοδος»",
 };
 
 export default function PackagePage() {
   const open = tiers.some((t) => t.checkoutUrl);
   return (
     <>
-      <PageHero kicker="Το Πακέτο BILL" title="Ένα σύστημα, τέσσερα εργαλεία">
-        <p>
-          Αν έχεις μόνο το βιβλίο, παίρνεις μια πρώτη γεύση της μεθόδου. Χωρίς την πράξη όμως δεν γίνεται τίποτα. Το Workbook,
-          το Excel και τα Prompts είναι η πράξη.
-        </p>
+      <PageHero kicker="Η μέθοδος Bill" title="Ένα σύστημα, τέσσερα εργαλεία">
+        <p><Lines>{`Αν έχεις μόνο το βιβλίο, παίρνεις μια πρώτη γεύση της μεθόδου. Χωρίς την πράξη όμως δεν γίνεται τίποτα. Το Workbook, το Excel και τα Prompts είναι η πράξη.`}</Lines></p>
       </PageHero>
 
       <section className="py-16 lg:py-24">
@@ -73,7 +71,7 @@ export default function PackagePage() {
             Διάλεξε πόσο μακριά θα πας
           </h2>
           <p className="mt-4 max-w-prose text-lg">
-            Ξεκίνα από το βιβλίο, πρόσθεσε το Workbook για να γράφεις, ή πάρε το πλήρες πακέτο με το Excel και τα AI Prompts
+            Ξεκίνα από το βιβλίο, πρόσθεσε το Workbook για να γράφεις, ή πάρε ολόκληρη τη μέθοδο με το Excel και τα AI Prompts
             δώρο.
           </p>
           <div className="mt-10">
@@ -89,17 +87,14 @@ export default function PackagePage() {
               <h2 id="lista-title" className="text-5xl font-black">
                 Άνοιγμα σύντομα
               </h2>
-              <p className="mt-4 max-w-prose text-lg">
-                Άφησε το email σου και θα σε ειδοποιήσω μία φορά, μόλις ανοίξουν οι πωλήσεις. Μέχρι τότε, ξεκίνα δωρεάν από το Bill
-                Score.
-              </p>
+              <p className="mt-4 max-w-prose text-lg"><Lines>{`Άφησε το email σου και θα σε ειδοποιήσω μία φορά, μόλις ανοίξουν οι πωλήσεις. Μέχρι τότε, ξεκίνα δωρεάν από το Bill Score.`}</Lines></p>
               <div className="mt-6">
                 <ButtonLink href="/billscore" variant="line">
                   Κάνε το Bill Score
                 </ButtonLink>
               </div>
             </div>
-            <WaitlistForm interest="paketo-bill" askPrice tierChoice />
+            <WaitlistForm interest="paketo-bill" />
           </Container>
         </section>
       )}
