@@ -45,7 +45,7 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   image: `${site.url}/images/photos/portrait.webp`,
-  jobTitle: "Λογιστής-φοροτεχνικός Α΄ τάξης, mentor, ομιλητής",
+  jobTitle: "Επιχειρηματίας, σύμβουλος επιχειρήσεων, λογιστής-φοροτεχνικός Α΄ τάξης",
   description: site.description,
   sameAs: socials.map((x) => x.url),
 };

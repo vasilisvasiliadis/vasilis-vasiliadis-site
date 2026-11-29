@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/poios-eimai" },
   title: "Ποιος είμαι",
   description:
-    "Ο Βασίλης «Bill» Βασιλειάδης: λογιστής-φοροτεχνικός Α΄ τάξης, mentor, ιδρυτής της Count On Me και της Billow, τραγουδοποιός, πατέρας τριών αγοριών.",
+    "Ο Βασίλης Βασιλειάδης: επιχειρηματίας, σύμβουλος επιχειρήσεων, λογιστής-φοροτεχνικός Α΄ τάξης, ιδρυτής της Count On Me και της Billow, τραγουδοποιός, πατέρας τριών αγοριών.",
 };
 
 const jobs = ["Σερβιτόρος", "Διανομέας", "Πωλητής", "Μεσίτης"];
@@ -119,7 +119,7 @@ export default function AboutPage() {
               className="w-full max-w-xs"
             />
             <h2 className="mt-8 text-3xl font-black">Σήμερα</h2>
-            <p className="mt-2 text-pencil">Λογιστής-φοροτεχνικός Α΄ τάξης. Και πάνω από όλα, πατέρας τριών αγοριών.</p>
+            <p className="mt-2 text-pencil">Επιχειρηματίας, σύμβουλος επιχειρήσεων, λογιστής.<br />Τραγουδοποιός και πατέρας τριών αγοριών.</p>
             <ul className="mt-5 space-y-4">
               {ventures.map((v) => (
                 <li key={v.name}>
