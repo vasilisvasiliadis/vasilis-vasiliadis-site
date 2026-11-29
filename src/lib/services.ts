@@ -187,5 +187,5 @@ export const talks = [
  */
 export type TalkVideo = { title: string; youtubeId?: string; src?: string };
 export const talkVideos: TalkVideo[] = [
-  { title: "Ξυρισμένος χωρίς μουσάκι", youtubeId: "7F3eJzQL3Dw" },
+  { title: "Το παιχνίδι που δείχνει ότι δεν ακούμε οδηγίες", youtubeId: "7F3eJzQL3Dw" },
 ];
