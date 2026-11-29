@@ -15,3 +15,4 @@
 ## Κατάσταση
 - Το αρχείο προέλευσης είναι πλέον στο repo: `ebook/apotyximenos.html` → `public/ebooks/apotyximenos-vasilis-vasiliadis.pdf`.
 - Όλες οι παραπάνω αλλαγές έχουν εφαρμοστεί.
+- Το κείμενο του βιβλίου είναι πλέον η προφορική εκδοχή (ghost, `ebook/apotyximenos-ghost.md`). 22 σελίδες.
