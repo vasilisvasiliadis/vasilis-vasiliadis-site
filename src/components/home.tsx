@@ -32,7 +32,7 @@ export function Hero() {
           />
           <figcaption className="mt-3 text-[0.95rem] leading-snug text-pretty text-pencil">
             <span className="block font-display text-lg font-bold text-ink">Βασίλης Βασιλειάδης.</span>
-            <span className="block">Επιχειρηματίας, σύμβουλος επιχειρήσεων, <span className="whitespace-nowrap">λογιστής-φοροτεχνικός Α΄ τάξης</span>, οικονομολόγος.</span>
+            <span className="block">Σύμβουλος επιχειρήσεων, <span className="whitespace-nowrap">λογιστής-φοροτεχνικός Α΄ τάξης</span>.</span>
             <span className="block">Οι φίλοι με φωνάζουν Bill, γι’ αυτό η μέθοδος λέγεται έτσι.</span>
           </figcaption>
         </figure>
@@ -336,7 +336,7 @@ export function Story() {
           </p>
           <p className="mt-6 max-w-prose">
             <Lines>
-              Οικονομικές Επιστήμες στο Πανεπιστήμιο Μακεδονίας, με δουλειά παράλληλα. Τράπεζα, όπου ζήτησα μόνος μου να «κατέβω στο δίκτυο». Σήμερα: επιχειρηματίας, σύμβουλος επιχειρήσεων, λογιστής-φοροτεχνικός Α΄ τάξης, ιδρυτής της Count OnMe και της Billow, τραγουδοποιός στη Song on me Records. Και πάνω από όλα, πατέρας τριών αγοριών.
+              Οικονομικές Επιστήμες στο Πανεπιστήμιο Μακεδονίας, με δουλειά παράλληλα. Τράπεζα, όπου ζήτησα μόνος μου να «κατέβω στο δίκτυο». Σήμερα: σύμβουλος επιχειρήσεων, λογιστής-φοροτεχνικός Α΄ τάξης, ιδρυτής της Count OnMe και της Billow, τραγουδοποιός στη Song on me Records. Και πάνω από όλα, πατέρας τριών αγοριών.
             </Lines>
           </p>
           <ButtonLink href="/poios-eimai" variant="ink" className="mt-8">
