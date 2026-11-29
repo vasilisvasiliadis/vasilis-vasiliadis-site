@@ -2,7 +2,8 @@
  * Cloudflare Worker μπροστά από τις στατικές σελίδες (φάκελος out/).
  * 1. thebillmethod.gr → vasilisvasiliadis.gr (αρχική → /bill-method· τα υπόλοιπα 1:1)
  * 2. POST /api/billscore → ξαναϋπολογίζει το σκορ και γράφει τον συνδρομητή στο MailerLite
- * 3. Όλα τα άλλα → στατικά αρχεία
+ * 3. POST /api/ebook → γράφει τον αναγνώστη στο group «E-book · Αποτυχημένος» (το MailerLite στέλνει το βιβλίο)
+ * 4. Όλα τα άλλα → στατικά αρχεία
  */
 import {
   type Answer,
@@ -19,6 +20,7 @@ interface Env {
   MAILERLITE_API_KEY: string;
   MAILERLITE_GROUP_ID: string;
   MAILERLITE_MENTORING_GROUP_ID: string;
+  MAILERLITE_EBOOK_GROUP_ID: string;
   MAIN_HOST: string;
 }
 
@@ -155,6 +157,45 @@ async function handleWaitlist(request: Request, env: Env): Promise<Response> {
   return json({ ok: true });
 }
 
+/** Δωρεάν e-book «Αποτυχημένος»: email + συγκατάθεση → group του MailerLite, που στέλνει το βιβλίο. */
+async function handleEbook(request: Request, env: Env): Promise<Response> {
+  const origin = request.headers.get("origin");
+  if (origin && new URL(origin).hostname !== new URL(request.url).hostname) {
+    return json({ ok: false, error: "origin" }, 403);
+  }
+  let body: { email?: unknown; consent?: unknown; website?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "body" }, 400);
+  }
+  if (typeof body.website === "string" && body.website !== "") return json({ ok: true }); // bot
+
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (!emailRe.test(email)) return json({ ok: false, error: "email" }, 400);
+  if (body.consent !== true) return json({ ok: false, error: "consent" }, 400);
+
+  try {
+    const res = await fetch("https://connect.mailerlite.com/api/subscribers", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.MAILERLITE_API_KEY}`,
+        "content-type": "application/json",
+        accept: "application/json",
+      },
+      body: JSON.stringify({ email, groups: [env.MAILERLITE_EBOOK_GROUP_ID] }),
+    });
+    if (!res.ok) {
+      console.error("mailerlite ebook", res.status, await res.text());
+      return json({ ok: false, error: "provider" }, 502);
+    }
+  } catch (err) {
+    console.error("mailerlite unreachable", err);
+    return json({ ok: false, error: "provider" }, 502);
+  }
+  return json({ ok: true });
+}
+
 /** Αίτηση Mentoring 1 προς 1: γράφεται στο group «Mentoring αιτήσεις» του MailerLite. */
 async function handleMentoring(request: Request, env: Env): Promise<Response> {
   const origin = request.headers.get("origin");
@@ -240,6 +281,11 @@ export default {
     if (url.pathname === "/api/mentoring") {
       if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
       return handleMentoring(request, env);
+    }
+
+    if (url.pathname === "/api/ebook") {
+      if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+      return handleEbook(request, env);
     }
 
     if (url.pathname === "/api/waitlist") {

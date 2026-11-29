@@ -13,7 +13,8 @@
   "vars": {
     "MAIN_HOST": "vasilisvasiliadis.gr",
     "MAILERLITE_GROUP_ID": "204833612720244014",
-    "MAILERLITE_MENTORING_GROUP_ID": "205375312897246921"
+    "MAILERLITE_MENTORING_GROUP_ID": "205375312897246921",
+    "MAILERLITE_EBOOK_GROUP_ID": "205502397504554212"
   },
   "observability": { "enabled": true }
   // Μυστικό (δεν μπαίνει εδώ): MAILERLITE_API_KEY

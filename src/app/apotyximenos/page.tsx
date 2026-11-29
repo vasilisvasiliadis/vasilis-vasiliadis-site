@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
+import { EbookForm } from "@/components/EbookForm";
 import { ButtonLink, Container } from "@/components/ui";
 
 const pdf = "/ebooks/apotyximenos-vasilis-vasiliadis.pdf";
@@ -56,22 +57,8 @@ export default function EbookPage() {
           <br />
           Είναι αν θα σηκωθείς.
         </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a
-            href={pdf}
-            download
-            className="inline-flex min-h-12 items-center justify-center rounded-[3px] bg-dot px-6 py-3 font-display text-lg font-bold tracking-wide text-white transition-colors hover:bg-dot-dark"
-          >
-            Κατέβασε δωρεάν (PDF)
-          </a>
-          <a
-            href={pdf}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex min-h-12 items-center justify-center rounded-[3px] border-2 border-ink px-6 py-3 font-display text-lg font-bold tracking-wide text-ink transition-colors hover:bg-ink hover:text-white"
-          >
-            Διάβασέ το online
-          </a>
+        <div className="mt-8">
+          <EbookForm pdf={pdf} />
         </div>
       </PageHero>
 
