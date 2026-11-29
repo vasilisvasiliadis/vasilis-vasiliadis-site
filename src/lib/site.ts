@@ -9,7 +9,7 @@ export const site = {
 
 /** Στοιχεία επιχείρησης (υποχρεωτικά για ηλεκτρονικό εμπόριο, π.δ. 131/2003). */
 export const business = {
-  name: "Βασιλειάδης Βασίλης",
+  name: "Βασιλειάδης Βασίλειος",
   address: "Νέα Πέλλα",
   postalCode: "58005" as string | null,
   region: "Πέλλα",
