@@ -30,9 +30,9 @@ export function Hero() {
             sizes="(min-width: 1024px) 420px, 90vw"
             className="aspect-[4/5] w-full object-cover object-[50%_30%] grayscale-[15%]"
           />
-          <figcaption className="mt-3 text-[0.95rem] leading-snug text-pencil">
+          <figcaption className="mt-3 text-[0.95rem] leading-snug text-pretty text-pencil">
             <span className="block font-display text-lg font-bold text-ink">Βασίλης Βασιλειάδης.</span>
-            <span className="block">Επιχειρηματίας, σύμβουλος επιχειρήσεων, λογιστής-φοροτεχνικός Α΄ τάξης, οικονομολόγος.</span>
+            <span className="block">Επιχειρηματίας, σύμβουλος επιχειρήσεων, <span className="whitespace-nowrap">λογιστής-φοροτεχνικός Α΄ τάξης</span>, οικονομολόγος.</span>
             <span className="block">Οι φίλοι με φωνάζουν Bill, γι’ αυτό η μέθοδος λέγεται έτσι.</span>
           </figcaption>
         </figure>

@@ -44,9 +44,17 @@ export default function EbookPage() {
           />
         }
       >
-        <p>Η ιστορία μου. Και πώς, τελικά, τα κατάφερα.</p>
-        <p className="mt-4 text-lg text-graphite">
-          Όλοι αποτυγχάνουμε. Η ερώτηση δεν είναι αν θα πέσεις. Είναι αν θα σηκωθείς.
+        <p>
+          Η ιστορία μου.
+          <br />
+          Και πώς, τελικά, τα κατάφερα.
+        </p>
+        <p className="mt-4 text-lg text-pretty text-graphite">
+          Όλοι αποτυγχάνουμε.
+          <br />
+          Η ερώτηση δεν είναι αν θα πέσεις.
+          <br />
+          Είναι αν θα σηκωθείς.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
@@ -83,7 +91,7 @@ export default function EbookPage() {
 
       <section className="border-y-2 border-ink">
         <Container className="py-12">
-          <p className="max-w-4xl font-display text-4xl leading-tight font-black text-ink sm:text-5xl">
+          <p className="max-w-4xl font-display text-4xl leading-tight font-black text-balance text-ink sm:text-5xl">
             «Το “απέτυχα” είναι γεγονός.
             <br />
             Το “είμαι αποτυχημένος” είναι ταυτότητα.
