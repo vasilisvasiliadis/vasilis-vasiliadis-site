@@ -17,6 +17,8 @@
   h1, h2, h3 { font-family: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif; color: var(--ink); line-height: 0.95; letter-spacing: -0.01em; }
   p { margin: 0 0 0.75em; orphans: 3; widows: 3; }
   .dot { color: var(--dot); }
+  p:not([class]), p.small { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .cover p, .cta p, .hello p.lead { text-align: left; }
   .page { break-before: page; }
   .flow { margin-top: 9mm; padding-top: 6mm; border-top: 2px solid var(--ink); }
   .flow .chap-num, .flow h2.chap, .flow .lead { break-after: avoid; }
