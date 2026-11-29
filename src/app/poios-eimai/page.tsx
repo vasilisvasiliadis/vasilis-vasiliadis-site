@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 const jobs = ["Σερβιτόρος", "Διανομέας", "Πωλητής", "Μεσίτης"];
 
 /** `url`: σύνδεσμος στη σελίδα της εταιρείας. Χωρίς url δεν εμφανίζεται σύνδεσμος. */
-type Venture = { name: string; text: string; url?: string };
+type Venture = { name: string; text: string; url?: string; logo?: { src: string; w: number; h: number } };
 const ventures: Venture[] = [
-  { name: "Count OnMe", text: "Το boutique λογιστικό γραφείο μου. Και ναι, δεν είμαστε για όλους." },
+  { name: "Count OnMe", text: "Το boutique λογιστικό γραφείο μου. Και ναι, δεν είμαστε για όλους.", url: "https://www.countonme.gr", logo: { src: "/brand/countonme-logo.webp", w: 900, h: 124 } },
   { name: "Billow", text: "Διαχείριση πάγιων δαπανών: ρεύμα, τηλεφωνία, internet, ασφάλειες.", url: "https://billow.gr" },
   { name: "Βασίλης Βασιλειάδης", text: "Mentoring, στρατηγική και εκπαίδευση για επιχειρηματίες.", url: "/" },
   { name: "Song on me Records", text: "Η δική μου καλλιτεχνική στέγη." },
@@ -93,19 +93,21 @@ export default function AboutPage() {
               {ventures.map((v) => (
                 <li key={v.name}>
                   <p className="font-display text-xl font-bold text-ink">
-                    {v.url ? (
-                      v.url.startsWith("/") ? (
-                        <Link href={v.url} className="underline underline-offset-4 hover:text-dot">
-                          {v.name}
-                        </Link>
+                    {(() => {
+                      const label = v.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={v.logo.src} alt={v.name} width={v.logo.w} height={v.logo.h} className="h-auto w-56 max-w-full" />
                       ) : (
-                        <a href={v.url} rel="noopener" className="underline underline-offset-4 hover:text-dot">
-                          {v.name}
-                        </a>
-                      )
-                    ) : (
-                      v.name
-                    )}
+                        v.name
+                      );
+                      const cls = v.logo ? "inline-block" : "underline underline-offset-4 hover:text-dot";
+                      if (!v.url) return label;
+                      return v.url.startsWith("/") ? (
+                        <Link href={v.url} className={cls}>{label}</Link>
+                      ) : (
+                        <a href={v.url} rel="noopener" className={cls}>{label}</a>
+                      );
+                    })()}
                   </p>
                   <p className="text-[0.95rem]">{v.text}</p>
                 </li>

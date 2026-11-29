@@ -11,8 +11,8 @@ export type TurnoverValue = (typeof turnoverOptions)[number]["value"];
 
 /** Μέγιστο και ελάχιστο μήκος απαντήσεων (το MailerLite δέχεται έως 1024 χαρακτήρες ανά πεδίο). */
 export const limits = {
-  business: { min: 5, max: 300 },
-  pain: { min: 15, max: 900 },
-  change: { min: 15, max: 900 },
-  why: { min: 15, max: 900 },
+  business: { min: 2, max: 300 },
+  pain: { min: 6, max: 900 },
+  change: { min: 6, max: 900 },
+  why: { min: 6, max: 900 },
 } as const;

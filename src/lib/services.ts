@@ -186,4 +186,6 @@ export const talks = [
  * Άδειος πίνακας = η ενότητα δεν εμφανίζεται.
  */
 export type TalkVideo = { title: string; youtubeId?: string; src?: string };
-export const talkVideos: TalkVideo[] = [];
+export const talkVideos: TalkVideo[] = [
+  { title: "Το παιχνίδι που δείχνει ότι δεν ακούμε οδηγίες", youtubeId: "7F3eJzQL3Dw" },
+];
