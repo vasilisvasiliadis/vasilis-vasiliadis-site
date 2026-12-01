@@ -19,6 +19,11 @@ export function TierCards() {
           <li key={t.slug} className={`flex flex-col border-2 bg-white p-6 ${top ? "border-dot" : "border-ink"}`}>
             <h3 className="text-3xl font-black">{t.name}</h3>
             {t.price !== null && <p className="mt-4 font-display text-5xl font-black text-ink">{formatPrice(t.price)}</p>}
+            {t.price !== null && t.regularPrice && (
+              <p className="mt-1 text-[0.95rem] text-pencil">
+                Τιμή κυκλοφορίας. Μετά: {formatPrice(t.regularPrice)}
+              </p>
+            )}
             <ul className="mt-5 flex-1 space-y-2">
               {t.includes.map((x) => (
                 <li key={x} className="flex gap-3">
