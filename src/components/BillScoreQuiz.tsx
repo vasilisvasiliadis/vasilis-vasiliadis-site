@@ -46,6 +46,7 @@ export function BillScoreQuiz() {
   const [answers, setAnswers] = useState<(Answer | null)[]>(empty);
   const [step, setStep] = useState<Step>("filter");
   const [picked, setPicked] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const [win, setWin] = useState("");
   const [winDate, setWinDate] = useState("");
   const [ready, setReady] = useState(false);
@@ -76,16 +77,35 @@ export function BillScoreQuiz() {
     if (ready) headingRef.current?.focus({ preventScroll: true });
   }, [step, ready]);
 
-  const delay = () =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+  const reduced = () =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /**
+   * Ομαλή μετάβαση: ο κύκλος «γράφεται» (~0,55″), μένει ορατός για λίγο,
+   * η ερώτηση σβήνει απαλά και μετά εμφανίζεται η επόμενη.
+   */
+  function advance(go: () => void) {
+    if (reduced()) {
+      go();
+      return;
+    }
+    window.setTimeout(() => setLeaving(true), 650);
+    window.setTimeout(() => {
+      go();
+      setLeaving(false);
+      const top = headingRef.current?.getBoundingClientRect().top ?? 0;
+      if (top < 0) window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 850);
+  }
 
   function pickPath(p: Path) {
+    if (picked) return;
     setPicked(p);
-    window.setTimeout(() => {
+    advance(() => {
       setPath(p);
       setPicked(null);
       setStep(0);
-    }, delay());
+    });
   }
 
   function pickAnswer(i: number, a: Answer) {
@@ -94,11 +114,10 @@ export function BillScoreQuiz() {
     const next = answers.slice();
     next[i] = a;
     setAnswers(next);
-    window.setTimeout(() => {
+    advance(() => {
       setPicked(null);
       setStep(i + 1 < questions.length ? i + 1 : "result");
-      window.scrollTo({ top: 0 });
-    }, delay());
+    });
   }
 
   function restart() {
@@ -114,7 +133,7 @@ export function BillScoreQuiz() {
   /* ───── Ερώτηση-φίλτρο ───── */
   if (step === "filter" || !path) {
     return (
-      <Shell>
+      <Shell leaving={leaving} stepKey="filter">
         <p className="font-display text-xl text-pencil">Πριν από τις 20 ερωτήσεις</p>
         <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-5xl font-black outline-none sm:text-7xl">
           Έχεις ήδη πελάτες που σε πληρώνουν;
@@ -237,7 +256,7 @@ export function BillScoreQuiz() {
   const p = pillarOf[q.pillar];
   const ps = pillarStyle[q.pillar];
   return (
-    <Shell>
+    <Shell leaving={leaving} stepKey={i}>
       <Progress answers={answers} current={i} />
       <p className="mt-8 font-display text-xl text-pencil">
         Ερώτηση {i + 1} από {questions.length}, πυλώνας <span className={`font-bold ${ps.text}`}>{p.verb}</span>
@@ -372,10 +391,17 @@ function EmailResult({ path, answers, win }: { path: Path; answers: Answer[]; wi
   );
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ children, leaving = false, stepKey }: { children: React.ReactNode; leaving?: boolean; stepKey?: string | number }) {
   return (
     <section className="grid-paper min-h-[75vh] border-b border-rule py-12 sm:py-16">
-      <Container>{children}</Container>
+      <Container>
+        <div
+          key={stepKey}
+          className={`quiz-step transition-[opacity,transform] duration-200 ease-out ${leaving ? "translate-y-1 opacity-0" : "opacity-100"}`}
+        >
+          {children}
+        </div>
+      </Container>
     </section>
   );
 }
