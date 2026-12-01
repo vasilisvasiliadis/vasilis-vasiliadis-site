@@ -218,7 +218,7 @@ export function formatPrice(price: number | null) {
 /**
  * Τρία επίπεδα (σκάλα): Βιβλίο → Βιβλίο + Workbook → Ολόκληρη η μέθοδος (με Excel και τα AI Prompts ως δώρο).
  * Τα Prompts ΔΕΝ πωλούνται χωριστά, δίνονται μόνο στην Ολόκληρη η μέθοδος.
- * Τιμές κυκλοφορίας με ΦΠΑ: 19,90 / 27,90 / 34,90 € (κανονικές: 29,90 / 39,90 / 49,90 €). Η πώληση ανοίγει μόλις μπει `checkoutUrl` (Polar) ανά επίπεδο· μέχρι τότε λίστα αναμονής.
+ * Τιμές κυκλοφορίας με ΦΠΑ: 19 / 29 / 39 € για 30 μέρες (κανονικές: 29 / 39 / 49 €). Καμία αλλαγή πριν από τις 50 πρώτες πωλήσεις.. Η πώληση ανοίγει μόλις μπει `checkoutUrl` (Polar) ανά επίπεδο· μέχρι τότε λίστα αναμονής.
  */
 export type Tier = {
   slug: "vivlio" | "vivlio-workbook" | "pliris";
@@ -238,16 +238,16 @@ export const tiers: Tier[] = [
     slug: "vivlio",
     name: "Βιβλίο",
     includes: ["Η μέθοδος Bill, βιβλίο PDF 146 σελίδων"],
-    price: 19.9,
-    regularPrice: 29.9,
+    price: 19,
+    regularPrice: 29,
     checkoutUrl: null,
   },
   {
     slug: "vivlio-workbook",
     name: "Βιβλίο + Workbook",
     includes: ["Η μέθοδος Bill, βιβλίο PDF 146 σελίδων", "Workbook, 36 σελίδες Α4 για εκτύπωση"],
-    price: 27.9,
-    regularPrice: 39.9,
+    price: 29,
+    regularPrice: 39,
     checkoutUrl: null,
   },
   {
@@ -259,8 +259,8 @@ export const tiers: Tier[] = [
       "Excel της μεθόδου, 17 καρτέλες με τις πράξεις έτοιμες",
     ],
     gift: "AI Prompts, ένα prompt για κάθε κεφάλαιο (μόνο σε αυτό το επίπεδο)",
-    price: 34.9,
-    regularPrice: 49.9,
+    price: 39,
+    regularPrice: 49,
     checkoutUrl: null,
   },
 ];
