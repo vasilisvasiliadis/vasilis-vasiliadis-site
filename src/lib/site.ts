@@ -212,14 +212,13 @@ export const products: Product[] = [
 
 export function formatPrice(price: number | null) {
   if (price === null) return "Τιμή σύντομα";
-  return new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR" }).format(price);
+  return new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(price) ? 0 : 2 }).format(price);
 }
 
 /**
  * Τρία επίπεδα (σκάλα): Βιβλίο → Βιβλίο + Workbook → Ολόκληρη η μέθοδος (με Excel και τα AI Prompts ως δώρο).
  * Τα Prompts ΔΕΝ πωλούνται χωριστά, δίνονται μόνο στην Ολόκληρη η μέθοδος.
- * Οι τιμές ΔΕΝ έχουν αποφασιστεί: `price: null` = δεν εμφανίζεται καμία τιμή και μένει η λίστα αναμονής.
- * Όταν αποφασιστούν: όρισε `price` και `checkoutUrl` ανά επίπεδο. Η πώληση ανοίγει με το `checkoutUrl`.
+ * Τιμές με ΦΠΑ: 19 / 29 / 39 €. Η πώληση ανοίγει μόλις μπει `checkoutUrl` (Polar) ανά επίπεδο· μέχρι τότε λίστα αναμονής.
  */
 export type Tier = {
   slug: "vivlio" | "vivlio-workbook" | "pliris";
@@ -237,14 +236,14 @@ export const tiers: Tier[] = [
     slug: "vivlio",
     name: "Βιβλίο",
     includes: ["Η μέθοδος Bill, βιβλίο PDF 146 σελίδων"],
-    price: null,
+    price: 19,
     checkoutUrl: null,
   },
   {
     slug: "vivlio-workbook",
     name: "Βιβλίο + Workbook",
     includes: ["Η μέθοδος Bill, βιβλίο PDF 146 σελίδων", "Workbook, 36 σελίδες Α4 για εκτύπωση"],
-    price: null,
+    price: 29,
     checkoutUrl: null,
   },
   {
@@ -256,7 +255,7 @@ export const tiers: Tier[] = [
       "Excel της μεθόδου, 17 καρτέλες με τις πράξεις έτοιμες",
     ],
     gift: "AI Prompts, ένα prompt για κάθε κεφάλαιο (μόνο σε αυτό το επίπεδο)",
-    price: null,
+    price: 39,
     checkoutUrl: null,
   },
 ];
