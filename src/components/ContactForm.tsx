@@ -72,9 +72,9 @@ export function ContactForm() {
   if (state === "sent") {
     return (
       <div role="status" className="max-w-xl border-l-[6px] border-dot pl-6">
-        <h3 className="text-3xl font-black">Το λάβαμε</h3>
+        <h3 className="text-3xl font-black">Πήραμε το μήνυμά σου</h3>
         <p className="mt-2">
-          <Lines>{`Σου στείλαμε κι ένα email επιβεβαίωσης. Θα σε καλέσουμε στο τηλέφωνο που μας έδωσες, μέσα σε 3 εργάσιμες.`}</Lines>
+          <Lines>{`Ευχαριστώ που μας έγραψες. Σου ήρθε κι ένα email, για να το έχεις. Θα σε πάρουμε τηλέφωνο μέσα στις επόμενες 3 εργάσιμες, σε ώρες γραφείου.`}</Lines>
         </p>
       </div>
     );
