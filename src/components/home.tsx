@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cases as allCases } from "@/lib/content";
 import { formatPrice, pillars, pillarStyle, products, socials } from "@/lib/site";
+import { EbookForm } from "./EbookForm";
 import { HeroQuestion } from "./HeroQuestion";
 import { Lines } from "./Lines";
 import { ButtonLink, Container, Dot, Struck, Underline, buttonBase } from "./ui";
@@ -30,9 +31,9 @@ export function Hero() {
             sizes="(min-width: 1024px) 420px, 90vw"
             className="aspect-[4/5] w-full object-cover object-[50%_30%] grayscale-[15%]"
           />
-          <figcaption className="mt-3 text-[0.95rem] leading-snug text-pencil">
+          <figcaption className="mt-3 text-[0.95rem] leading-snug text-pretty text-pencil">
             <span className="block font-display text-lg font-bold text-ink">Βασίλης Βασιλειάδης.</span>
-            <span className="block">Σύμβουλος επιχειρήσεων, λογιστής-φοροτεχνικός Α΄ τάξης, οικονομολόγος.</span>
+            <span className="block">Σύμβουλος επιχειρήσεων, <span className="whitespace-nowrap">λογιστής-φοροτεχνικός Α΄ τάξης</span>.</span>
             <span className="block">Οι φίλοι με φωνάζουν Bill, γι’ αυτό η μέθοδος λέγεται έτσι.</span>
           </figcaption>
         </figure>
@@ -45,8 +46,8 @@ export function Hero() {
 
 const pains = [
   "Αν λείψεις μία εβδομάδα, η δουλειά σταματάει. Οι διακοπές σου γίνονται τηλεφωνήματα.",
-  "Κάθε μήνα, η ώρα των πληρωμών σού κόβει τον ύπνο. Το ταμείο σε εκπλήσσει, και όχι ευχάριστα.",
-  "Δεν ξέρεις πού γυρνάει το κλειδί. Πόσα πρέπει να βγάζεις τη μέρα, για να βγει ο μήνας;",
+  "Κάθε μήνα, πριν από τις πληρωμές, δεν κοιμάσαι. Ανοίγεις το ταμείο και παθαίνεις έκπληξη. Όχι ευχάριστη.",
+  "Δεν ξέρεις πόσα πρέπει να βγάζεις τη μέρα για να βγει ο μήνας. Το μαντεύεις.",
   "Δουλεύεις 12 ώρες και κερδίζεις τα ίδια. Τα παιδιά σου τα βλέπεις μόνο όταν κοιμούνται.",
 ];
 
@@ -70,7 +71,7 @@ export function Problem() {
           </ul>
           <p className="mt-8 max-w-prose text-pencil">
             <Lines>
-              Οι περισσότερες μικρές επιχειρήσεις δεν κλείνουν από έλλειψη δουλειάς. Κλείνουν επειδή ο ιδιοκτήτης κοιτάζει τους λάθος αριθμούς. Ή κανέναν.
+              Οι περισσότερες μικρές επιχειρήσεις δεν κλείνουν επειδή δεν έχουν δουλειά. Κλείνουν επειδή ο ιδιοκτήτης κοιτάει τα λάθος νούμερα. Ή κανένα.
             </Lines>
           </p>
         </div>
@@ -193,7 +194,7 @@ export function Package() {
             Η μέθοδος Bill: βιβλίο και εργαλεία
           </h2>
           <p className="mt-4 text-pencil">
-            <Lines>Το βιβλίο σου δίνει μια πρώτη γεύση. Το Workbook, το Excel και τα Prompts τη μετατρέπουν σε πράξη.</Lines>
+            <Lines>Το βιβλίο σού δείχνει τον δρόμο. Το Workbook, το Excel και τα Prompts σε βάζουν να τον περπατήσεις.</Lines>
           </p>
         </div>
 
@@ -256,13 +257,13 @@ const services = [
     href: "/mentoring",
     title: "Mentoring",
     who: "1 προς 1, για επιχειρηματίες",
-    text: "Ένας προς έναν, πάνω στα δικά σου νούμερα, έναν πυλώνα τη φορά, σε κύκλους 90 ημερών.",
+    text: "Εσύ κι εγώ, πάνω στα δικά σου νούμερα. Έναν πυλώνα τη φορά, σε κύκλους 90 ημερών.",
   },
   {
     href: "/education",
     title: "Education",
     who: "Για ομάδες, επιχειρήσεις και οργανισμούς",
-    text: "Σεμινάρια και workshops για επιχειρήσεις, επιμελητήρια και συλλόγους. Μαθαίνεις κάνοντας, με μολύβι και χαρτί.",
+    text: "Σεμινάρια και workshops για επιχειρήσεις, επιμελητήρια και συλλόγους. Δεν κάθεσαι να ακούς. Γράφεις, με μολύβι και χαρτί.",
   },
 ];
 
@@ -336,12 +337,49 @@ export function Story() {
           </p>
           <p className="mt-6 max-w-prose">
             <Lines>
-              Οικονομικές Επιστήμες στο Πανεπιστήμιο Μακεδονίας, με δουλειά παράλληλα. Τράπεζα, όπου ζήτησα μόνος μου να «κατέβω στο δίκτυο». Σήμερα: λογιστής-φοροτεχνικός Α΄ τάξης, ιδρυτής της Count OnMe και της Billow, τραγουδοποιός στη Song on me Records. Και πάνω από όλα, πατέρας τριών αγοριών.
+              Σπούδασα Οικονομικά στο Πανεπιστήμιο Μακεδονίας, και δούλευα παράλληλα για να τα βγάλω πέρα. Μετά μπήκα σε τράπεζα, και κάποια στιγμή ζήτησα μόνος μου να πάω ένα βήμα πίσω, στο γκισέ. Σήμερα βοηθάω επιχειρηματίες να στήσουν επιχειρήσεις που κερδίζουν. Είμαι ιδρυτής και ιδιοκτήτης της Count OnMe, ενός boutique λογιστικού γραφείου, και της Billow, για τη διαχείριση πάγιων δαπανών επιχειρήσεων και νοικοκυριών. Γράφω και τραγούδια, που κυκλοφορούν από τη δική μου δισκογραφική, τη Song on me Records. Και πάνω απ' όλα, είμαι μπαμπάς τριών αγοριών.
             </Lines>
           </p>
-          <ButtonLink href="/poios-eimai" variant="ink" className="mt-8">
-            Διάβασε όλη την ιστορία
-          </ButtonLink>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/apotyximenos">Όλη η ιστορία, δωρεάν e-book</ButtonLink>
+            <ButtonLink href="/poios-eimai" variant="line">
+              Ποιος είμαι
+            </ButtonLink>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ───────── Δωρεάν e-book «Αποτυχημένος» ───────── */
+
+export function Ebook() {
+  return (
+    <section className="grid-paper border-t border-rule py-20 lg:py-28" aria-labelledby="ebook-title">
+      <Container className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <Link href="/apotyximenos" className="mx-auto block w-full max-w-xs" aria-label="Το e-book «Αποτυχημένος»">
+          <Image
+            src="/images/covers/apotyximenos.webp"
+            alt="Εξώφυλλο του δωρεάν e-book «Αποτυχημένος»"
+            width={640}
+            height={906}
+            sizes="(min-width: 1024px) 20rem, 70vw"
+            className="w-full -rotate-2 border border-rule shadow-xl transition-transform duration-300 hover:rotate-0"
+          />
+        </Link>
+        <div>
+          <p className="font-display text-xl text-pencil">Δωρεάν e-book · 22 σελίδες</p>
+          <h2 id="ebook-title" className="mt-2 text-5xl font-black sm:text-6xl">
+            Αποτυχημένος
+            <Dot className="ml-1" />
+          </h2>
+          <p className="mt-4 max-w-prose text-lg">
+            <Lines>{`Η ιστορία μου, από το γκισέ στα Γιαννιτσά ως ένα δωμάτιο στο Γκέτεμποργκ, και πίσω. Και πώς, τελικά, τα κατάφερα. Γράψε το email σου και σου το στέλνω αμέσως.`}</Lines>
+          </p>
+          <div className="mt-8">
+            <EbookForm pdf="/ebooks/apotyximenos-vasilis-vasiliadis.pdf" />
+          </div>
         </div>
       </Container>
     </section>
@@ -360,7 +398,7 @@ export function Social() {
           </h2>
           <p className="mt-4 max-w-prose text-lg">
             <Lines>
-              Εργοδότες και υπάλληλοι, πελάτες που πρέπει να φύγουν, λογιστικά χωρίς μπλα μπλα, mindset και ηγεσία. Σύντομα βίντεο, κάθε εβδομάδα.
+              Εργοδότες και υπάλληλοι, πελάτες που πρέπει να φύγουν, λογιστικά χωρίς μπλα μπλα. Σύντομα βίντεο, κάθε εβδομάδα.
             </Lines>
           </p>
         </div>
@@ -400,8 +438,7 @@ export function Results() {
           Πριν και μετά τις 90 μέρες
         </h2>
         <p className="mt-4 max-w-prose text-pencil">
-          Τρεις αριθμοί μετράνε: το Bill Score, η ρευστότητα (το χαμηλότερο σημείο του ταμείου 4 εβδομάδων) και οι ώρες
-          δουλειάς.
+          Κοιτάμε τρία νούμερα: το Bill Score, τη ρευστότητα (το πιο χαμηλό σημείο του ταμείου στις 4 εβδομάδες) και τις ώρες που δουλεύεις.
         </p>
         <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-16">
           {homeCases.map((c) => (
@@ -451,7 +488,7 @@ export function Speaking() {
             Ομιλίες χωρίς θεωρίες
           </h2>
           <p className="mt-5 max-w-prose text-lg">
-            Για συνέδρια, επιμελητήρια, συλλόγους και εταιρικές ομάδες. Το κοινό φεύγει με ένα νούμερο και μία απόφαση.
+            Για συνέδρια, επιμελητήρια, συλλόγους και εταιρικές ομάδες. Όποιος έρθει, φεύγει με ένα νούμερο και μία απόφαση.
             Θέματα: επιχειρηματικότητα, ταμείο, τιμολόγηση, ομάδα, AI για μικρές επιχειρήσεις.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -487,7 +524,7 @@ export function FinalCta() {
         </h2>
         <p className="mt-6 max-w-prose text-lg">
           <Lines>
-            20 ερωτήσεις, δωρεάν, σε λιγότερο από 5 λεπτά. Στο τέλος ξέρεις από ποιον πυλώνα ξεκινάς και ποιο είναι το πρώτο σου βήμα.
+            20 ερωτήσεις, δωρεάν, σε λιγότερο από 5 λεπτά. Στο τέλος ξέρεις από πού να ξεκινήσεις και ποιο είναι το πρώτο σου βήμα.
           </Lines>
         </p>
         <ButtonLink href="/billscore" className="mt-8">

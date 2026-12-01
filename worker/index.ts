@@ -2,7 +2,8 @@
  * Cloudflare Worker μπροστά από τις στατικές σελίδες (φάκελος out/).
  * 1. thebillmethod.gr → vasilisvasiliadis.gr (αρχική → /bill-method· τα υπόλοιπα 1:1)
  * 2. POST /api/billscore → ξαναϋπολογίζει το σκορ και γράφει τον συνδρομητή στο MailerLite
- * 3. Όλα τα άλλα → στατικά αρχεία
+ * 3. POST /api/ebook → γράφει τον αναγνώστη στο group «E-book · Αποτυχημένος» (το MailerLite στέλνει το βιβλίο)
+ * 4. Όλα τα άλλα → στατικά αρχεία
  */
 import {
   type Answer,
@@ -19,12 +20,17 @@ interface Env {
   MAILERLITE_API_KEY: string;
   MAILERLITE_GROUP_ID: string;
   MAILERLITE_MENTORING_GROUP_ID: string;
+  MAILERLITE_EBOOK_GROUP_ID: string;
+  MAILERLITE_CONTACT_GROUP_ID: string;
   MAIN_HOST: string;
 }
 
 const pillarName = { build: "Χτίσε", improve: "Βελτίωσε", lead: "Οδήγησε", levelup: "Ανέβα" } as const;
 const validAnswers: Answer[] = ["yes", "partly", "no"];
 const emailRe = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
+/** Τηλέφωνο: ψηφία, κενά, +, -, παρενθέσεις· 10 έως 15 ψηφία συνολικά. */
+const phoneOk = (p: string) => /^[+\d\s()-]{10,22}$/.test(p) && (p.match(/\d/g)?.length ?? 0) >= 10 && (p.match(/\d/g)?.length ?? 0) <= 15;
+const contactTopics = ["Mentoring", "Σεμινάριο / workshop", "Ομιλία", "Η μέθοδος Bill", "Κάτι άλλο"];
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -44,6 +50,7 @@ async function handleBillScore(request: Request, env: Env): Promise<Response> {
     answers?: unknown;
     win?: unknown;
     updates?: unknown;
+    remind?: unknown;
     website?: unknown; // honeypot
   };
   try {
@@ -65,6 +72,7 @@ async function handleBillScore(request: Request, env: Env): Promise<Response> {
   const r = scoreResult(answers as Answer[]);
   const win = typeof body.win === "string" ? body.win.slice(0, 250) : "";
   const updates = body.updates === true;
+  const remind = body.remind === true;
 
   const fields: Record<string, string | number> = {
     bill_score: r.total,
@@ -78,6 +86,7 @@ async function handleBillScore(request: Request, env: Env): Promise<Response> {
     bill_proto_vima: firstStep[r.start],
     diadromi: (path as Path) === "starting" ? "Ξεκινάω" : "Έχω ήδη επιχείρηση",
     eghkrisi_enimerwseon: updates ? `Ναι, ${new Date().toISOString().slice(0, 10)}` : "Όχι",
+    bill_ypenthymisi: remind ? "Ναι" : "Όχι",
   };
   if (win) fields.bill_proti_niki = win;
 
@@ -155,6 +164,98 @@ async function handleWaitlist(request: Request, env: Env): Promise<Response> {
   return json({ ok: true });
 }
 
+/** Δωρεάν e-book «Αποτυχημένος»: email + συγκατάθεση → group του MailerLite, που στέλνει το βιβλίο. */
+async function handleEbook(request: Request, env: Env): Promise<Response> {
+  const origin = request.headers.get("origin");
+  if (origin && new URL(origin).hostname !== new URL(request.url).hostname) {
+    return json({ ok: false, error: "origin" }, 403);
+  }
+  let body: { email?: unknown; consent?: unknown; website?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "body" }, 400);
+  }
+  if (typeof body.website === "string" && body.website !== "") return json({ ok: true }); // bot
+
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (!emailRe.test(email)) return json({ ok: false, error: "email" }, 400);
+  if (body.consent !== true) return json({ ok: false, error: "consent" }, 400);
+
+  try {
+    const res = await fetch("https://connect.mailerlite.com/api/subscribers", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.MAILERLITE_API_KEY}`,
+        "content-type": "application/json",
+        accept: "application/json",
+      },
+      body: JSON.stringify({ email, groups: [env.MAILERLITE_EBOOK_GROUP_ID] }),
+    });
+    if (!res.ok) {
+      console.error("mailerlite ebook", res.status, await res.text());
+      return json({ ok: false, error: "provider" }, 502);
+    }
+  } catch (err) {
+    console.error("mailerlite unreachable", err);
+    return json({ ok: false, error: "provider" }, 502);
+  }
+  return json({ ok: true });
+}
+
+/** Φόρμα επικοινωνίας: γράφεται στο group «Επικοινωνία · φόρμα site»· το MailerLite στέλνει αυτόματη απάντηση. */
+async function handleContact(request: Request, env: Env): Promise<Response> {
+  const origin = request.headers.get("origin");
+  if (origin && new URL(origin).hostname !== new URL(request.url).hostname) {
+    return json({ ok: false, error: "origin" }, 403);
+  }
+  let body: Record<string, unknown>;
+  try {
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return json({ ok: false, error: "body" }, 400);
+  }
+  if (typeof body.website === "string" && body.website !== "") return json({ ok: true }); // bot
+
+  const str = (k: string) => (typeof body[k] === "string" ? (body[k] as string).trim() : "");
+  const email = str("email").toLowerCase();
+  const name = str("name").slice(0, 120);
+  const phone = str("phone").slice(0, 22);
+  const topic = str("topic");
+  const message = str("message").slice(0, 2000);
+
+  if (name.length < 2) return json({ ok: false, error: "name" }, 400);
+  if (!emailRe.test(email)) return json({ ok: false, error: "email" }, 400);
+  if (!phoneOk(phone)) return json({ ok: false, error: "phone" }, 400);
+  if (!contactTopics.includes(topic)) return json({ ok: false, error: "topic" }, 400);
+  if (message.length < 5) return json({ ok: false, error: "message" }, 400);
+  if (body.consent !== true) return json({ ok: false, error: "consent" }, 400);
+
+  try {
+    const res = await fetch("https://connect.mailerlite.com/api/subscribers", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.MAILERLITE_API_KEY}`,
+        "content-type": "application/json",
+        accept: "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        fields: { name, phone, epikoinonia_thema: topic, epikoinonia_minima: message },
+        groups: [env.MAILERLITE_CONTACT_GROUP_ID],
+      }),
+    });
+    if (!res.ok) {
+      console.error("mailerlite contact", res.status, await res.text());
+      return json({ ok: false, error: "provider" }, 502);
+    }
+  } catch (err) {
+    console.error("mailerlite unreachable", err);
+    return json({ ok: false, error: "provider" }, 502);
+  }
+  return json({ ok: true });
+}
+
 /** Αίτηση Mentoring 1 προς 1: γράφεται στο group «Mentoring αιτήσεις» του MailerLite. */
 async function handleMentoring(request: Request, env: Env): Promise<Response> {
   const origin = request.headers.get("origin");
@@ -172,6 +273,7 @@ async function handleMentoring(request: Request, env: Env): Promise<Response> {
   const str = (k: string) => (typeof body[k] === "string" ? (body[k] as string).trim() : "");
   const email = str("email").toLowerCase();
   const name = str("name").slice(0, 120);
+  const phone = str("phone").slice(0, 22);
   const business = str("business");
   const pain = str("pain");
   const change = str("change");
@@ -180,6 +282,7 @@ async function handleMentoring(request: Request, env: Env): Promise<Response> {
 
   if (!emailRe.test(email)) return json({ ok: false, error: "email" }, 400);
   if (name.length < 2) return json({ ok: false, error: "name" }, 400);
+  if (!phoneOk(phone)) return json({ ok: false, error: "phone" }, 400);
   if (body.consent !== true) return json({ ok: false, error: "consent" }, 400);
   if (!turnover) return json({ ok: false, error: "turnover" }, 400);
   const tooShort = (v: string, l: { min: number }) => v.length < l.min;
@@ -199,6 +302,7 @@ async function handleMentoring(request: Request, env: Env): Promise<Response> {
         email,
         fields: {
           name,
+          phone,
           mentoring_epixeirisi: business.slice(0, limits.business.max),
           mentoring_tziros: turnover.label,
           mentoring_pnigei: pain.slice(0, limits.pain.max),
@@ -240,6 +344,16 @@ export default {
     if (url.pathname === "/api/mentoring") {
       if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
       return handleMentoring(request, env);
+    }
+
+    if (url.pathname === "/api/contact") {
+      if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+      return handleContact(request, env);
+    }
+
+    if (url.pathname === "/api/ebook") {
+      if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+      return handleEbook(request, env);
     }
 
     if (url.pathname === "/api/waitlist") {

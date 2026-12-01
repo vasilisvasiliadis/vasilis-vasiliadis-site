@@ -46,6 +46,7 @@ export function BillScoreQuiz() {
   const [answers, setAnswers] = useState<(Answer | null)[]>(empty);
   const [step, setStep] = useState<Step>("filter");
   const [picked, setPicked] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const [win, setWin] = useState("");
   const [winDate, setWinDate] = useState("");
   const [ready, setReady] = useState(false);
@@ -76,16 +77,35 @@ export function BillScoreQuiz() {
     if (ready) headingRef.current?.focus({ preventScroll: true });
   }, [step, ready]);
 
-  const delay = () =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480;
+  const reduced = () =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /**
+   * Ομαλή μετάβαση: ο κύκλος «γράφεται» (~0,55″), μένει ορατός για λίγο,
+   * η ερώτηση σβήνει απαλά και μετά εμφανίζεται η επόμενη.
+   */
+  function advance(go: () => void) {
+    if (reduced()) {
+      go();
+      return;
+    }
+    window.setTimeout(() => setLeaving(true), 650);
+    window.setTimeout(() => {
+      go();
+      setLeaving(false);
+      const top = headingRef.current?.getBoundingClientRect().top ?? 0;
+      if (top < 0) window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 850);
+  }
 
   function pickPath(p: Path) {
+    if (picked) return;
     setPicked(p);
-    window.setTimeout(() => {
+    advance(() => {
       setPath(p);
       setPicked(null);
       setStep(0);
-    }, delay());
+    });
   }
 
   function pickAnswer(i: number, a: Answer) {
@@ -94,11 +114,10 @@ export function BillScoreQuiz() {
     const next = answers.slice();
     next[i] = a;
     setAnswers(next);
-    window.setTimeout(() => {
+    advance(() => {
       setPicked(null);
       setStep(i + 1 < questions.length ? i + 1 : "result");
-      window.scrollTo({ top: 0 });
-    }, delay());
+    });
   }
 
   function restart() {
@@ -114,7 +133,7 @@ export function BillScoreQuiz() {
   /* ───── Ερώτηση-φίλτρο ───── */
   if (step === "filter" || !path) {
     return (
-      <Shell>
+      <Shell leaving={leaving} stepKey="filter">
         <p className="font-display text-xl text-pencil">Πριν από τις 20 ερωτήσεις</p>
         <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-5xl font-black outline-none sm:text-7xl">
           Έχεις ήδη πελάτες που σε πληρώνουν;
@@ -223,6 +242,9 @@ export function BillScoreQuiz() {
           <Link href="/mentoring" className={`${buttonBase} border-2 border-ink text-ink hover:bg-ink hover:text-white`}>
             Δούλεψέ το μαζί μου
           </Link>
+          <Link href="/apotyximenos" className={`${buttonBase} border-2 border-ink text-ink hover:bg-ink hover:text-white`}>
+            Πώς ξεκίνησα από το μηδέν (δωρεάν e-book)
+          </Link>
           <button type="button" onClick={restart} className="px-2 py-3 text-pencil underline underline-offset-4 hover:text-ink">
             Ξεκίνα από την αρχή
           </button>
@@ -237,7 +259,7 @@ export function BillScoreQuiz() {
   const p = pillarOf[q.pillar];
   const ps = pillarStyle[q.pillar];
   return (
-    <Shell>
+    <Shell leaving={leaving} stepKey={i}>
       <Progress answers={answers} current={i} />
       <p className="mt-8 font-display text-xl text-pencil">
         Ερώτηση {i + 1} από {questions.length}, πυλώνας <span className={`font-bold ${ps.text}`}>{p.verb}</span>
@@ -273,6 +295,7 @@ export function BillScoreQuiz() {
 function EmailResult({ path, answers, win }: { path: Path; answers: Answer[]; win: string }) {
   const [email, setEmail] = useState("");
   const [updates, setUpdates] = useState(false);
+  const [remind, setRemind] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -285,7 +308,7 @@ function EmailResult({ path, answers, win }: { path: Path; answers: Answer[]; wi
       const res = await fetch("/api/billscore", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, path, answers, win, updates, website }),
+        body: JSON.stringify({ email, path, answers, win, updates, remind, website }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && data.ok) {
@@ -355,6 +378,15 @@ function EmailResult({ path, answers, win }: { path: Path; answers: Answer[]; wi
           />
           <span>Θέλω να μου στέλνετε και πρακτικά εργαλεία της μεθόδου. Μπορώ να διαγραφώ με ένα κλικ.</span>
         </label>
+        <label className="mt-3 flex items-start gap-3 text-[0.95rem]">
+          <input
+            type="checkbox"
+            checked={remind}
+            onChange={(e) => setRemind(e.target.checked)}
+            className="mt-1 size-5 shrink-0 accent-dot"
+          />
+          <span>Στείλτε μου υπενθύμιση να ξαναμετρήσω, στις 30 και στις 90 μέρες.</span>
+        </label>
         {state === "error" && (
           <p role="alert" className="mt-4 font-bold text-dot">
             {error}
@@ -372,10 +404,17 @@ function EmailResult({ path, answers, win }: { path: Path; answers: Answer[]; wi
   );
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ children, leaving = false, stepKey }: { children: React.ReactNode; leaving?: boolean; stepKey?: string | number }) {
   return (
     <section className="grid-paper min-h-[75vh] border-b border-rule py-12 sm:py-16">
-      <Container>{children}</Container>
+      <Container>
+        <div
+          key={stepKey}
+          className={`quiz-step transition-[opacity,transform] duration-200 ease-out ${leaving ? "translate-y-1 opacity-0" : "opacity-100"}`}
+        >
+          {children}
+        </div>
+      </Container>
     </section>
   );
 }

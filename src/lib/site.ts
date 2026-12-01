@@ -9,7 +9,7 @@ export const site = {
 
 /** Στοιχεία επιχείρησης (υποχρεωτικά για ηλεκτρονικό εμπόριο, π.δ. 131/2003). */
 export const business = {
-  name: "Βασιλειάδης Βασίλης",
+  name: "Βασιλειάδης Βασίλειος",
   address: "Νέα Πέλλα",
   postalCode: "58005" as string | null,
   region: "Πέλλα",
@@ -50,6 +50,7 @@ export const mainNav: NavItem[] = [
   { label: "Mentoring", href: "/mentoring" },
   { label: "Education", href: "/education" },
   { label: "Ποιος είμαι", href: "/poios-eimai" },
+  { label: "Δωρεάν e-book", href: "/apotyximenos" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
@@ -72,6 +73,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     title: "Γνωριμία",
     items: [
       { label: "Ποιος είμαι", href: "/poios-eimai" },
+      { label: "«Αποτυχημένος» (δωρεάν e-book)", href: "/apotyximenos" },
       { label: "Επικοινωνία", href: "/epikoinonia" },
     ],
   },
@@ -167,7 +169,7 @@ export const products: Product[] = [
     slug: "vivlio",
     name: "Η μέθοδος Bill",
     kind: "Βιβλίο",
-    line: "12 κεφάλαια, 4 πυλώνες, 5 case studies. Δεν διαβάζεται. Δουλεύεται.",
+    line: "12 κεφάλαια, 4 πυλώνες, 5 case studies. Δεν το διαβάζεις απλώς. Το δουλεύεις.",
     cover: "/images/covers/book.webp",
     coverW: 900,
     coverH: 1277,
@@ -178,7 +180,7 @@ export const products: Product[] = [
     slug: "workbook",
     name: "Workbook",
     kind: "Τετράδιο εργασίας",
-    line: "Εδώ γράφεις, με μολύβι, σε χαρτί. Όλες οι ασκήσεις, έτοιμες για εκτύπωση.",
+    line: "Εδώ γράφεις εσύ, με μολύβι, σε χαρτί. Όλες οι ασκήσεις, έτοιμες να τις τυπώσεις.",
     cover: "/images/covers/workbook.webp",
     coverW: 1200,
     coverH: 848,
@@ -211,15 +213,17 @@ export const products: Product[] = [
 
 export function formatPrice(price: number | null) {
   if (price === null) return "Τιμή σύντομα";
-  return new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR" }).format(price);
+  return new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(price) ? 0 : 2 }).format(price);
 }
 
 /**
  * Τρία επίπεδα (σκάλα): Βιβλίο → Βιβλίο + Workbook → Ολόκληρη η μέθοδος (με Excel και τα AI Prompts ως δώρο).
  * Τα Prompts ΔΕΝ πωλούνται χωριστά, δίνονται μόνο στην Ολόκληρη η μέθοδος.
- * Οι τιμές ΔΕΝ έχουν αποφασιστεί: `price: null` = δεν εμφανίζεται καμία τιμή και μένει η λίστα αναμονής.
- * Όταν αποφασιστούν: όρισε `price` και `checkoutUrl` ανά επίπεδο. Η πώληση ανοίγει με το `checkoutUrl`.
+ * Τιμές γνωριμίας με ΦΠΑ: 19 / 29 / 39 € έως 31/01/2027 (κανονικές: 29 / 39 / 49 €). Καμία αλλαγή πριν από τις 50 πρώτες πωλήσεις.. Η πώληση ανοίγει μόλις μπει `checkoutUrl` (Polar) ανά επίπεδο· μέχρι τότε λίστα αναμονής.
  */
+/** Λήξη της τιμής γνωριμίας. Μετά από αυτή την ημερομηνία μπαίνουν οι κανονικές τιμές (regularPrice). */
+export const introPriceUntil = "31/01/2027";
+
 export type Tier = {
   slug: "vivlio" | "vivlio-workbook" | "pliris";
   name: string;
@@ -228,6 +232,8 @@ export type Tier = {
   gift?: string;
   /** null = δεν έχει αποφασιστεί, δεν εμφανίζεται */
   price: number | null;
+  /** Κανονική τιμή μετά την περίοδο κυκλοφορίας. Δεν εμφανίζεται ως «έκπτωση από» (Omnibus): το προϊόν δεν έχει πουληθεί ακόμα σε αυτή την τιμή. */
+  regularPrice?: number;
   checkoutUrl: string | null;
 };
 
@@ -236,14 +242,16 @@ export const tiers: Tier[] = [
     slug: "vivlio",
     name: "Βιβλίο",
     includes: ["Η μέθοδος Bill, βιβλίο PDF 146 σελίδων"],
-    price: null,
+    price: 19,
+    regularPrice: 29,
     checkoutUrl: null,
   },
   {
     slug: "vivlio-workbook",
     name: "Βιβλίο + Workbook",
     includes: ["Η μέθοδος Bill, βιβλίο PDF 146 σελίδων", "Workbook, 36 σελίδες Α4 για εκτύπωση"],
-    price: null,
+    price: 29,
+    regularPrice: 39,
     checkoutUrl: null,
   },
   {
@@ -255,7 +263,8 @@ export const tiers: Tier[] = [
       "Excel της μεθόδου, 17 καρτέλες με τις πράξεις έτοιμες",
     ],
     gift: "AI Prompts, ένα prompt για κάθε κεφάλαιο (μόνο σε αυτό το επίπεδο)",
-    price: null,
+    price: 39,
+    regularPrice: 49,
     checkoutUrl: null,
   },
 ];

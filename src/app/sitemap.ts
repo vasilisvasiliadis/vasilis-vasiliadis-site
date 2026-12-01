@@ -13,6 +13,7 @@ const paths = [
   "/mentoring",
   "/education",
   "/poios-eimai",
+  "/apotyximenos",
   "/epikoinonia",
   "/oroi",
   "/aporrito",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BusinessDetails } from "@/components/BusinessDetails";
+import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
 import { Container } from "@/components/ui";
 import { bookingUrl, business } from "@/lib/site";
@@ -11,43 +12,24 @@ export const metadata: Metadata = {
   description: "Για mentoring, στρατηγική, σεμινάρια ή ομιλίες.",
 };
 
-const topics = [
-  { label: "Mentoring", text: "Ένας προς έναν, κύκλος 90 ημερών." },
-  { label: "Σεμινάριο / workshop", text: "Για επιμελητήρια, συλλόγους, εταιρείες." },
-  { label: "Ομιλία", text: "Ημερομηνία, πόλη, κοινό, πόσοι θα είστε." },
-  { label: "Η μέθοδος Bill", text: "Ερώτηση για αγορά, αρχείο ή επιστροφή." },
-];
 
 export default function ContactPage() {
   return (
     <>
       <PageHero kicker="Επικοινωνία" title="Ας μιλήσουμε">
         <p>
-          <Lines>Γράψε μου με λίγα λόγια τι θέλεις να αλλάξει. Απαντάω μέσα σε 3 εργάσιμες. Εγώ και η ομάδα μου, όχι το AI.</Lines>
+          <Lines>Γράψε μου με δυο λόγια τι θέλεις να αλλάξει. Σου απαντάμε μέσα σε 2 εργάσιμες ημέρες. Εγώ και η ομάδα μου, όχι κάποιο AI.</Lines>
         </p>
       </PageHero>
 
       <section className="py-16 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
           <div>
-            <h2 className="text-5xl font-black">Διάλεξε θέμα</h2>
-            <ul className="mt-6 divide-y divide-rule border-y border-rule">
-              {topics.map((t) => (
-                <li key={t.label}>
-                  <a
-                    href={`mailto:${business.email}?subject=${encodeURIComponent(t.label)}`}
-                    className="group grid gap-1 py-5 sm:grid-cols-[16rem_1fr] sm:items-baseline sm:gap-8"
-                  >
-                    <span className="font-display text-3xl font-black text-ink group-hover:text-dot">{t.label}</span>
-                    <span>{t.text}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-pencil">
-              Κάθε θέμα ανοίγει email προς <a href={`mailto:${business.email}`} className="text-ink underline underline-offset-4">{business.email}</a>.
-              Αν στείλεις νούμερα, βάλε κωδικούς αντί για ονόματα πελατών (GDPR).
+            <h2 className="text-5xl font-black">Γράψε μας</h2>
+            <p className="mt-3 mb-8 max-w-prose text-lg">
+              <Lines>{`Πες μας με δυο λόγια τι χρειάζεσαι. Θα σου έρθει αμέσως ένα email ότι το λάβαμε. Και μέσα σε 2 εργάσιμες ημέρες θα σε καλέσουμε, 09:15–16:45.`}</Lines>
             </p>
+            <ContactForm />
           </div>
           <aside>
             {bookingUrl && (

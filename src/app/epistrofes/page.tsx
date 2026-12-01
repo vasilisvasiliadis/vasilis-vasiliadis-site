@@ -31,7 +31,7 @@ export default function RefundsPage() {
         </p>
         <p>
           Γράψε στο <a href={`mailto:${business.email}`}>{business.email}</a> με τον αριθμό παραγγελίας και το email της αγοράς.
-          Απαντάμε μέσα σε 3 εργάσιμες.
+          Απαντάμε μέσα σε 2 εργάσιμες ημέρες.
         </p>
       </Section>
 

@@ -35,6 +35,7 @@ export function MentoringForm() {
         body: JSON.stringify({
           name: get("name"),
           email: get("email"),
+          phone: get("phone"),
           business: get("business"),
           turnover: get("turnover"),
           pain: get("pain"),
@@ -52,6 +53,8 @@ export function MentoringForm() {
       setError(
         data.error === "email"
           ? "Το email δεν φαίνεται σωστό. Έλεγξέ το και στείλε ξανά."
+          : data.error === "phone"
+            ? "Το τηλέφωνο δεν φαίνεται σωστό. Γράψε το με 10 ψηφία, π.χ. 69xxxxxxxx."
           : data.error === "answers"
             ? "Κάποια απάντηση είναι σχεδόν κενή. Δεν θέλω ωραίες φράσεις, θέλω την αλήθεια σου. Δύο-τρεις λέξεις αρκούν, αρκεί να υπάρχουν σε κάθε ερώτηση."
             : "Δεν στάλθηκε. Δεν χάθηκε τίποτα από όσα έγραψες: δοκίμασε ξανά σε λίγο.",
@@ -66,10 +69,10 @@ export function MentoringForm() {
   if (state === "sent") {
     return (
       <div role="status" className="max-w-xl border-l-[6px] border-dot pl-6">
-        <h3 className="text-3xl font-black">Το έλαβα</h3>
+        <h3 className="text-3xl font-black">Έλαβα την αίτησή σου</h3>
         <p className="mt-2">
           <Lines>
-            {`Απαντάω μέσα σε 3 εργάσιμες. Εγώ και η ομάδα μου, όχι το AI. Αν ταιριάζουμε, θα σου γράψω για μια γνωριμία 20 λεπτών. Αν δεν ταιριάζουμε, θα στο πω ευθέως.`}
+            {`Ευχαριστώ που μου είπες για την επιχείρησή σου. Σου ήρθε κι ένα email, για να το έχεις. Μέσα σε 2 εργάσιμες ημέρες, 09:15–16:45, θα σε καλέσει άνθρωπος από το γραφείο μας για να κλείσουμε ραντεβού. Θα μιλήσουμε περίπου 15 λεπτά, να γνωριστούμε και να δούμε αν μπορώ να σε βοηθήσω. Για να κερδίσουμε χρόνο, αν θέλεις, συμπλήρωσε μόνος σου το Bill Score και θα το δούμε μαζί όταν σε καλέσω.`}
           </Lines>
         </p>
       </div>
@@ -90,6 +93,13 @@ export function MentoringForm() {
             Email
           </label>
           <input id={`${id}-email`} name="email" type="email" required autoComplete="email" inputMode="email" className={input} />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor={`${id}-phone`} className={label}>
+            Τηλέφωνο
+          </label>
+          <input id={`${id}-phone`} name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={input} />
+          <p className="mt-1 text-sm text-pencil">Σε αυτό θα σε καλέσω για τη γνωριμία.</p>
         </div>
       </div>
 
