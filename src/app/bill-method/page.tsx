@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const ways = [
-  { title: "Χαρτί", text: "Το Workbook, μαζί με το βιβλίο. Με μολύβι, γιατί το μολύβι κρατά την προσοχή σου.", href: "/paketo-bill/workbook" },
+  { title: "Χαρτί", text: "Το Workbook, δίπλα στο βιβλίο. Με μολύβι, γιατί με το μολύβι δεν σου φεύγει το μυαλό.", href: "/paketo-bill/workbook" },
   { title: "Excel της μεθόδου", text: "Όλα τα εργαλεία, με τις πράξεις έτοιμες.", href: "/paketo-bill/excel" },
   { title: "Bill Score online", text: "Δωρεάν. Το σκορ βγαίνει μόνο του.", href: "/billscore" },
 ];
@@ -32,7 +32,7 @@ export default function MethodPage() {
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <div>
             <Image src="/brand/bill-logo.webp" alt="The Bill Method" width={350} height={259} className="h-28 w-auto" />
-            <p className="mt-6 max-w-sm text-pencil"><Lines>{`Το «i» του λογότυπου είναι μολύβι. Η μέθοδος δουλεύεται με χαρτί και μολύβι, πριν από κάθε οθόνη.`}</Lines></p>
+            <p className="mt-6 max-w-sm text-pencil"><Lines>{`Το «i» στο λογότυπο είναι μολύβι. Γιατί η μέθοδος δουλεύεται πρώτα στο χαρτί. Μετά στην οθόνη.`}</Lines></p>
           </div>
           <div>
             <h2 className="text-5xl font-black sm:text-6xl">Η σειρά δεν είναι τυχαία</h2>
@@ -42,7 +42,7 @@ export default function MethodPage() {
               <li>Χωρίς Χρήμα δεν αγοράζεις Χρόνο.</li>
               <li>Χωρίς Χρόνο δεν φτάνεις στην Ελευθερία.</li>
             </ul>
-            <p className="mt-6 text-pencil"><Lines>{`Το βιβλίο το διαβάζεις όλο, με τη σειρά. Στον αδύναμο πυλώνα σου όμως κάνεις όλες τις ασκήσεις, χωρίς έκπτωση.`}</Lines></p>
+            <p className="mt-6 text-pencil"><Lines>{`Το βιβλίο το διαβάζεις όλο, με τη σειρά. Στον πυλώνα που σε δυσκολεύει όμως κάνεις όλες τις ασκήσεις. Καμία δεν πηδάς.`}</Lines></p>
           </div>
         </Container>
       </section>

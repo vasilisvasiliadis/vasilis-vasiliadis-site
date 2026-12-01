@@ -35,7 +35,7 @@ export default function PackagePage() {
   return (
     <>
       <PageHero kicker="Η μέθοδος Bill" title="Ένα σύστημα, τέσσερα εργαλεία">
-        <p><Lines>{`Αν έχεις μόνο το βιβλίο, παίρνεις μια πρώτη γεύση της μεθόδου. Χωρίς την πράξη όμως δεν γίνεται τίποτα. Το Workbook, το Excel και τα Prompts είναι η πράξη.`}</Lines></p>
+        <p><Lines>{`Με το βιβλίο μόνο, καταλαβαίνεις τη μέθοδο. Για να αλλάξει όμως κάτι στην επιχείρησή σου, θέλει πράξη. Το Workbook, το Excel και τα Prompts είναι η πράξη.`}</Lines></p>
       </PageHero>
 
       <section className="py-16 lg:py-24">
@@ -71,8 +71,7 @@ export default function PackagePage() {
             Διάλεξε πόσο μακριά θα πας
           </h2>
           <p className="mt-4 max-w-prose text-lg">
-            Ξεκίνα από το βιβλίο, πρόσθεσε το Workbook για να γράφεις, ή πάρε ολόκληρη τη μέθοδο με το Excel και τα AI Prompts
-            δώρο.
+            Ξεκίνα από το βιβλίο. Πρόσθεσε το Workbook, για να γράφεις. Ή πάρε ολόκληρη τη μέθοδο, με το Excel και τα AI Prompts δώρο.
           </p>
           <div className="mt-10">
             <TierCards />
