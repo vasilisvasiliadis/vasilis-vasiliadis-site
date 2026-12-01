@@ -295,6 +295,7 @@ export function BillScoreQuiz() {
 function EmailResult({ path, answers, win }: { path: Path; answers: Answer[]; win: string }) {
   const [email, setEmail] = useState("");
   const [updates, setUpdates] = useState(false);
+  const [remind, setRemind] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -307,7 +308,7 @@ function EmailResult({ path, answers, win }: { path: Path; answers: Answer[]; wi
       const res = await fetch("/api/billscore", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, path, answers, win, updates, website }),
+        body: JSON.stringify({ email, path, answers, win, updates, remind, website }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && data.ok) {
@@ -376,6 +377,15 @@ function EmailResult({ path, answers, win }: { path: Path; answers: Answer[]; wi
             className="mt-1 size-5 shrink-0 accent-dot"
           />
           <span>Θέλω να μου στέλνετε και πρακτικά εργαλεία της μεθόδου. Μπορώ να διαγραφώ με ένα κλικ.</span>
+        </label>
+        <label className="mt-3 flex items-start gap-3 text-[0.95rem]">
+          <input
+            type="checkbox"
+            checked={remind}
+            onChange={(e) => setRemind(e.target.checked)}
+            className="mt-1 size-5 shrink-0 accent-dot"
+          />
+          <span>Στείλτε μου υπενθύμιση να ξαναμετρήσω, στις 30 και στις 90 μέρες.</span>
         </label>
         {state === "error" && (
           <p role="alert" className="mt-4 font-bold text-dot">

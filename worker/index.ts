@@ -50,6 +50,7 @@ async function handleBillScore(request: Request, env: Env): Promise<Response> {
     answers?: unknown;
     win?: unknown;
     updates?: unknown;
+    remind?: unknown;
     website?: unknown; // honeypot
   };
   try {
@@ -71,6 +72,7 @@ async function handleBillScore(request: Request, env: Env): Promise<Response> {
   const r = scoreResult(answers as Answer[]);
   const win = typeof body.win === "string" ? body.win.slice(0, 250) : "";
   const updates = body.updates === true;
+  const remind = body.remind === true;
 
   const fields: Record<string, string | number> = {
     bill_score: r.total,
@@ -84,6 +86,7 @@ async function handleBillScore(request: Request, env: Env): Promise<Response> {
     bill_proto_vima: firstStep[r.start],
     diadromi: (path as Path) === "starting" ? "Ξεκινάω" : "Έχω ήδη επιχείρηση",
     eghkrisi_enimerwseon: updates ? `Ναι, ${new Date().toISOString().slice(0, 10)}` : "Όχι",
+    bill_ypenthymisi: remind ? "Ναι" : "Όχι",
   };
   if (win) fields.bill_proti_niki = win;
 
