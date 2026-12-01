@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cycle, FinalCta, Hero, Package, Pillars, Problem, Social, Story, WorkWithMe } from "@/components/home";
+import { Cycle, Ebook, FinalCta, Hero, Package, Pillars, Problem, Social, Story, WorkWithMe } from "@/components/home";
 
 // Εκτός πρώτης εκκίνησης (επιστρέφουν αργότερα): Results, Speaking
 
@@ -15,6 +15,7 @@ export default function HomePage() {
       <Package />
       <WorkWithMe />
       <Story />
+      <Ebook />
       <Social />
       <FinalCta />
     </>

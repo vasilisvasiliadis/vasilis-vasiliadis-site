@@ -50,6 +50,7 @@ export const mainNav: NavItem[] = [
   { label: "Mentoring", href: "/mentoring" },
   { label: "Education", href: "/education" },
   { label: "Ποιος είμαι", href: "/poios-eimai" },
+  { label: "Δωρεάν e-book", href: "/apotyximenos" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [

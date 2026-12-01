@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cases as allCases } from "@/lib/content";
 import { formatPrice, pillars, pillarStyle, products, socials } from "@/lib/site";
+import { EbookForm } from "./EbookForm";
 import { HeroQuestion } from "./HeroQuestion";
 import { Lines } from "./Lines";
 import { ButtonLink, Container, Dot, Struck, Underline, buttonBase } from "./ui";
@@ -336,12 +337,49 @@ export function Story() {
           </p>
           <p className="mt-6 max-w-prose">
             <Lines>
-              Σπούδασα Οικονομικά στο Πανεπιστήμιο Μακεδονίας, και δούλευα παράλληλα για να τα βγάλω πέρα. Μετά μπήκα σε τράπεζα, και κάποια στιγμή ζήτησα μόνος μου να πάω ένα βήμα πίσω, στο γκισέ. Σήμερα βοηθάω επιχειρηματίες να στήσουν επιχειρήσεις που κερδίζουν. Έχω τη Count OnMe και τη Billow, και γράφω τραγούδια στη Song on me Records. Και πάνω απ' όλα, είμαι μπαμπάς τριών αγοριών.
+              Σπούδασα Οικονομικά στο Πανεπιστήμιο Μακεδονίας, και δούλευα παράλληλα για να τα βγάλω πέρα. Μετά μπήκα σε τράπεζα, και κάποια στιγμή ζήτησα μόνος μου να πάω ένα βήμα πίσω, στο γκισέ. Σήμερα βοηθάω επιχειρηματίες να στήσουν επιχειρήσεις που κερδίζουν. Έχω το λογιστικό γραφείο Count OnMe και τη Billow, για τη διαχείριση πάγιων δαπανών. Γράφω και τραγούδια, που κυκλοφορούν από τη δική μου δισκογραφική, τη Song on me Records. Και πάνω απ' όλα, είμαι μπαμπάς τριών αγοριών.
             </Lines>
           </p>
-          <ButtonLink href="/poios-eimai" variant="ink" className="mt-8">
-            Διάβασε όλη την ιστορία
-          </ButtonLink>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/apotyximenos">Όλη η ιστορία, δωρεάν e-book</ButtonLink>
+            <ButtonLink href="/poios-eimai" variant="line">
+              Ποιος είμαι
+            </ButtonLink>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ───────── Δωρεάν e-book «Αποτυχημένος» ───────── */
+
+export function Ebook() {
+  return (
+    <section className="grid-paper border-t border-rule py-20 lg:py-28" aria-labelledby="ebook-title">
+      <Container className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <Link href="/apotyximenos" className="mx-auto block w-full max-w-xs" aria-label="Το e-book «Αποτυχημένος»">
+          <Image
+            src="/images/covers/apotyximenos.webp"
+            alt="Εξώφυλλο του δωρεάν e-book «Αποτυχημένος»"
+            width={640}
+            height={906}
+            sizes="(min-width: 1024px) 20rem, 70vw"
+            className="w-full -rotate-2 border border-rule shadow-xl transition-transform duration-300 hover:rotate-0"
+          />
+        </Link>
+        <div>
+          <p className="font-display text-xl text-pencil">Δωρεάν e-book · 22 σελίδες</p>
+          <h2 id="ebook-title" className="mt-2 text-5xl font-black sm:text-6xl">
+            Αποτυχημένος
+            <Dot className="ml-1" />
+          </h2>
+          <p className="mt-4 max-w-prose text-lg">
+            <Lines>{`Η ιστορία μου, από το γκισέ στα Γιαννιτσά ως ένα δωμάτιο στο Γκέτεμποργκ, και πίσω. Και πώς, τελικά, τα κατάφερα. Γράψε το email σου και σου το στέλνω αμέσως.`}</Lines>
+          </p>
+          <div className="mt-8">
+            <EbookForm pdf="/ebooks/apotyximenos-vasilis-vasiliadis.pdf" />
+          </div>
         </div>
       </Container>
     </section>
