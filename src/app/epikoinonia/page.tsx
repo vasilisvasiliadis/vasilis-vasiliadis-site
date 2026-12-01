@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BusinessDetails } from "@/components/BusinessDetails";
+import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
 import { Container } from "@/components/ui";
 import { bookingUrl, business } from "@/lib/site";
@@ -11,12 +12,6 @@ export const metadata: Metadata = {
   description: "Για mentoring, στρατηγική, σεμινάρια ή ομιλίες.",
 };
 
-const topics = [
-  { label: "Mentoring", text: "Ένας προς έναν, κύκλος 90 ημερών." },
-  { label: "Σεμινάριο / workshop", text: "Για επιμελητήρια, συλλόγους, εταιρείες." },
-  { label: "Ομιλία", text: "Ημερομηνία, πόλη, κοινό, πόσοι θα είστε." },
-  { label: "Η μέθοδος Bill", text: "Ερώτηση για αγορά, αρχείο ή επιστροφή." },
-];
 
 export default function ContactPage() {
   return (
@@ -30,24 +25,11 @@ export default function ContactPage() {
       <section className="py-16 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
           <div>
-            <h2 className="text-5xl font-black">Διάλεξε θέμα</h2>
-            <ul className="mt-6 divide-y divide-rule border-y border-rule">
-              {topics.map((t) => (
-                <li key={t.label}>
-                  <a
-                    href={`mailto:${business.email}?subject=${encodeURIComponent(t.label)}`}
-                    className="group grid gap-1 py-5 sm:grid-cols-[16rem_1fr] sm:items-baseline sm:gap-8"
-                  >
-                    <span className="font-display text-3xl font-black text-ink group-hover:text-dot">{t.label}</span>
-                    <span>{t.text}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-pencil">
-              Κάθε θέμα ανοίγει email προς <a href={`mailto:${business.email}`} className="text-ink underline underline-offset-4">{business.email}</a>.
-              Αν στείλεις νούμερα, βάλε κωδικούς αντί για ονόματα πελατών (GDPR).
+            <h2 className="text-5xl font-black">Γράψε μας</h2>
+            <p className="mt-3 mb-8 max-w-prose text-lg">
+              <Lines>{`Συμπλήρωσε τη φόρμα. Θα σου έρθει αμέσως email ότι τη λάβαμε. Μέσα σε 3 εργάσιμες θα σε καλέσουμε.`}</Lines>
             </p>
+            <ContactForm />
           </div>
           <aside>
             {bookingUrl && (
