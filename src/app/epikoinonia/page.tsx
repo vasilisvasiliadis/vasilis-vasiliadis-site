@@ -27,7 +27,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-5xl font-black">Γράψε μας</h2>
             <p className="mt-3 mb-8 max-w-prose text-lg">
-              <Lines>{`Πες μας με δυο λόγια τι χρειάζεσαι. Θα σου έρθει αμέσως ένα email ότι το λάβαμε. Και μέσα σε 2 εργάσιμες ημέρες θα σε καλέσουμε, σε ώρες γραφείου.`}</Lines>
+              <Lines>{`Πες μας με δυο λόγια τι χρειάζεσαι. Θα σου έρθει αμέσως ένα email ότι το λάβαμε. Και μέσα σε 2 εργάσιμες ημέρες θα σε καλέσουμε, 09:15–16:45.`}</Lines>
             </p>
             <ContactForm />
           </div>
