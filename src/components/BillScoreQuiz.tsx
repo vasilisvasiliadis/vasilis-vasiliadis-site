@@ -242,6 +242,9 @@ export function BillScoreQuiz() {
           <Link href="/mentoring" className={`${buttonBase} border-2 border-ink text-ink hover:bg-ink hover:text-white`}>
             Δούλεψέ το μαζί μου
           </Link>
+          <Link href="/apotyximenos" className={`${buttonBase} border-2 border-ink text-ink hover:bg-ink hover:text-white`}>
+            Πώς ξεκίνησα από το μηδέν (δωρεάν e-book)
+          </Link>
           <button type="button" onClick={restart} className="px-2 py-3 text-pencil underline underline-offset-4 hover:text-ink">
             Ξεκίνα από την αρχή
           </button>

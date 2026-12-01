@@ -1,5 +1,5 @@
 import { buttonBase } from "./ui";
-import { formatPrice, tiers } from "@/lib/site";
+import { formatPrice, introPriceUntil, tiers } from "@/lib/site";
 
 const wish: Record<string, string> = {
   vivlio: "Θέλω το Βιβλίο",
@@ -21,7 +21,7 @@ export function TierCards() {
             {t.price !== null && <p className="mt-4 font-display text-5xl font-black text-ink">{formatPrice(t.price)}</p>}
             {t.price !== null && t.regularPrice && (
               <p className="mt-1 text-[0.95rem] text-pencil">
-                Τιμή κυκλοφορίας. Μετά: {formatPrice(t.regularPrice)}
+                Τιμή γνωριμίας έως {introPriceUntil}. Μετά: {formatPrice(t.regularPrice)}
               </p>
             )}
             <ul className="mt-5 flex-1 space-y-2">
