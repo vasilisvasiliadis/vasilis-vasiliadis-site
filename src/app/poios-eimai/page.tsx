@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/poios-eimai" },
   title: "Ποιος είμαι",
   description:
-    "Ο Βασίλης Βασιλειάδης: σύμβουλος επιχειρήσεων, λογιστής-φοροτεχνικός Α΄ τάξης, οικονομολόγος, ιδρυτής της Count OnMe και της Billow, τραγουδοποιός, πατέρας τριών αγοριών.",
+    "Ο Βασίλης Βασιλειάδης: σύμβουλος επιχειρήσεων, λογιστής-φοροτεχνικός Α΄ τάξης, οικονομολόγος, ιδρυτής της Count OnMe και της billow, τραγουδοποιός, πατέρας τριών αγοριών.",
 };
 
 const jobs = ["Σερβιτόρος", "Διανομέας", "Πωλητής", "Μεσίτης"];
@@ -18,7 +18,7 @@ const jobs = ["Σερβιτόρος", "Διανομέας", "Πωλητής", "�
 type Venture = { name: string; text: string; url?: string; logo?: { src: string; w: number; h: number } };
 const ventures: Venture[] = [
   { name: "Count OnMe", text: "Το boutique λογιστικό γραφείο μου. Και ναι, δεν είμαστε για όλους.", url: "https://www.countonme.gr", logo: { src: "/brand/countonme-logo.webp", w: 900, h: 124 } },
-  { name: "Billow", text: "Διαχείριση πάγιων δαπανών: ρεύμα, τηλεφωνία, internet, ασφάλειες.", url: "https://billow.gr" },
+  { name: "billow", text: "Διαχείριση πάγιων δαπανών: ρεύμα, τηλεφωνία, internet, ασφάλειες.", url: "https://billow.gr" },
   { name: "Βασίλης Βασιλειάδης", text: "Mentoring, στρατηγική και εκπαίδευση για επιχειρηματίες.", url: "/" },
   { name: "Song on me Records", text: "Η δική μου καλλιτεχνική στέγη." },
 ];
